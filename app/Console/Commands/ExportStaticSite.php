@@ -74,18 +74,34 @@ class ExportStaticSite extends Command
         $this->info('📄 Generating English static page (index.html)...');
         app()->setLocale('en');
         $htmlEn = view('home', ['locale' => 'en'])->render();
-        $htmlEn = $this->sanitizeStaticHtml($htmlEn, 'en');
+        $htmlEn = $this->sanitizeStaticHtml($htmlEn, 'en', 'home');
         File::put($distPath . '/index.html', $htmlEn);
+
+        // 4b. Render English Careers Page (careers.html & careers/index.html)
+        $this->info('📄 Generating English Careers static page (careers/index.html & careers.html)...');
+        $careersEn = view('careers', ['locale' => 'en'])->render();
+        $careersEn = $this->sanitizeStaticHtml($careersEn, 'en', 'careers');
+        File::put($distPath . '/careers.html', $careersEn);
+        File::makeDirectory($distPath . '/careers', 0755, true);
+        File::put($distPath . '/careers/index.html', $careersEn);
 
         // 5. Render Indonesian Version (/id/index.html & /id.html)
         $this->info('📄 Generating Indonesian static page (id/index.html & id.html)...');
         app()->setLocale('id');
         $htmlId = view('home', ['locale' => 'id'])->render();
-        $htmlId = $this->sanitizeStaticHtml($htmlId, 'id');
+        $htmlId = $this->sanitizeStaticHtml($htmlId, 'id', 'home');
 
         File::put($distPath . '/id.html', $htmlId);
         File::makeDirectory($distPath . '/id', 0755, true);
         File::put($distPath . '/id/index.html', $htmlId);
+
+        // 5b. Render Indonesian Careers Page (/id/careers/index.html & /id/careers.html)
+        $this->info('📄 Generating Indonesian Careers static page (id/careers/index.html & id/careers.html)...');
+        $careersId = view('careers', ['locale' => 'id'])->render();
+        $careersId = $this->sanitizeStaticHtml($careersId, 'id', 'careers');
+        File::put($distPath . '/id/careers.html', $careersId);
+        File::makeDirectory($distPath . '/id/careers', 0755, true);
+        File::put($distPath . '/id/careers/index.html', $careersId);
 
         // 6. Create fallback 404 & hosting helper files
         File::put($distPath . '/404.html', $htmlEn);
@@ -97,12 +113,14 @@ class ExportStaticSite extends Command
         $this->newLine();
 
         $this->line('Generated files:');
-        $this->line('  ├── index.html        (English Homepage)');
-        $this->line('  ├── id.html           (Indonesian Homepage)');
-        $this->line('  ├── id/index.html     (Indonesian Sub-path)');
-        $this->line('  ├── 404.html          (Fallback Page)');
-        $this->line('  ├── build/            (Production CSS, JS, and Web Fonts)');
-        $this->line('  └── images/           (Optimized Logo & Graphics)');
+        $this->line('  ├── index.html             (English Homepage)');
+        $this->line('  ├── careers/index.html     (English Careers Page)');
+        $this->line('  ├── id.html                (Indonesian Homepage)');
+        $this->line('  ├── id/index.html          (Indonesian Sub-path)');
+        $this->line('  ├── id/careers/index.html  (Indonesian Careers Page)');
+        $this->line('  ├── 404.html               (Fallback Page)');
+        $this->line('  ├── build/                 (Production CSS, JS, and Web Fonts)');
+        $this->line('  └── images/                (Optimized Logo & Graphics)');
         $this->newLine();
 
         $this->info('How to deploy:');
@@ -120,7 +138,7 @@ class ExportStaticSite extends Command
     /**
      * Clean up and transform rendered HTML into standalone static links.
      */
-    protected function sanitizeStaticHtml(string $html, string $locale): string
+    protected function sanitizeStaticHtml(string $html, string $locale, string $page = 'home'): string
     {
         // 1. Remove local development hostnames (e.g. http://localhost:8000, http://127.0.0.1:8000)
         $baseUrl = url('/');
@@ -128,14 +146,24 @@ class ExportStaticSite extends Command
         $html = str_replace(['http://localhost:8000', 'http://127.0.0.1:8000', 'http://localhost'], '', $html);
 
         // 2. Adjust language switcher links for static hosting
-        // The English page links to "/id/" or "id.html", and the Indonesian page links to "/" or "index.html"
-        $html = preg_replace('/href="[^"]*\/lang\/id"/i', 'href="/id/"', $html);
-        $html = preg_replace('/href="[^"]*\/lang\/en"/i', 'href="/"', $html);
+        $idTarget = $page === 'careers' ? '/id/careers/' : '/id/';
+        $enTarget = $page === 'careers' ? '/careers/' : '/';
+        $html = preg_replace('/href="[^"]*\/lang\/id"/i', 'href="' . $idTarget . '"', $html);
+        $html = preg_replace('/href="[^"]*\/lang\/en"/i', 'href="' . $enTarget . '"', $html);
 
-        // 3. Make sure root logo link works properly in subfolder if needed
+        // 3. Ensure internal page & section links point to the right locale path in static export
         if ($locale === 'id') {
-            // Keep logo pointing to / or /id/ as preferred
+            $html = str_replace('href="/careers"', 'href="/id/careers/"', $html);
+            $html = str_replace('href=""', 'href="/id/"', $html);
+            $html = preg_replace('/href="#(hero|tentang|pendekatan|layanan|portofolio|kontak)"/', $page === 'careers' ? 'href="/id/#$1"' : 'href="#$1"', $html);
             $html = str_replace('<a href="/" class="group flex items-center', '<a href="/id/" class="group flex items-center', $html);
+            $html = str_replace('<a href="/" class="inline-block', '<a href="/id/" class="inline-block', $html);
+        } else {
+            $html = str_replace('href="/careers"', 'href="/careers/"', $html);
+            $html = str_replace('href=""', 'href="/"', $html);
+            if ($page === 'careers') {
+                $html = preg_replace('/href="#(hero|tentang|pendekatan|layanan|portofolio|kontak)"/', 'href="/#$1"', $html);
+            }
         }
 
         return $html;

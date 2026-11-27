@@ -16,6 +16,7 @@
             "options": {
                 "parser": "blade",
                 "tabWidth": 4,
+                "singleQuote": true,
                 "sortTailwindcssClasses": true,
                 "wrapAttributes": "auto",
                 "trailingCommaPHP": true,

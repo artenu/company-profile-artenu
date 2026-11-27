@@ -1,27 +1,27 @@
 <!-- SECTION KONTAK -->
-<section id="kontak" class="border-t border-slate-200/80 bg-[#FBFBFA] py-24">
+<section id="kontak" class="overflow-hidden border-t border-slate-200/80 bg-[#FBFBFA] py-16 sm:py-20 lg:py-24">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
+        <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-16">
 
             <!-- Info Kontak Kiri -->
             <div class="space-y-4 lg:col-span-5">
                 <div>
-                    <span class="mb-3 block font-mono text-xs font-bold uppercase tracking-widest text-brand-primary">
+                    <span class="text-brand-primary mb-3 block font-mono text-xs font-bold uppercase tracking-widest">
                         {{ __("messages.contact.tag") }}
                     </span>
                     <h2
-                        class="text-3xl font-extrabold leading-tight tracking-tight text-slate-950 sm:text-4xl lg:text-5xl">
+                        class="text-2xl font-extrabold leading-tight tracking-tight text-slate-950 sm:text-4xl lg:text-5xl">
                         {{ __("messages.contact.title") }}
                     </h2>
-                    <p class="mt-4 text-base leading-relaxed text-slate-600">
+                    <p class="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
                         {{ __("messages.contact.subtitle") }}
                     </p>
                 </div>
                 <div
-                    class="flex flex-col items-start gap-6 border-t border-slate-200/80 pt-6 sm:flex-row sm:items-center">
-                    <div class="flex items-start gap-4">
+                    class="flex flex-col items-start gap-5 border-t border-slate-200/80 pt-6 sm:flex-row sm:items-center sm:gap-6">
+                    <div class="flex items-start gap-3.5 sm:gap-4">
                         <div
-                            class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-brand-primary shadow-sm">
+                            class="text-brand-primary flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white shadow-sm sm:h-11 sm:w-11">
                             <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
                                 stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round"
@@ -32,12 +32,12 @@
                             <span class="block font-mono text-xs font-bold uppercase text-slate-600">
                                 {{ __("messages.contact.email_label") }}</span>
                             <a href="mailto:artenu@artha.co.id"
-                                class="text-sm font-semibold text-slate-900 transition hover:text-brand-primary">artenu@artha.co.id</a>
+                                class="hover:text-brand-primary break-all text-sm font-semibold text-slate-900 transition sm:break-normal">artenu@artha.co.id</a>
                         </div>
                     </div>
-                    <div class="flex items-start gap-4">
+                    <div class="flex items-start gap-3.5 sm:gap-4">
                         <div
-                            class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 shadow-sm">
+                            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 shadow-sm sm:h-11 sm:w-11">
                             <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
                                 stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round"
@@ -51,7 +51,7 @@
                                 {{ __("messages.contact.office_label") }}</span>
                             <a href="https://www.google.com/maps/dir/PT.ARMADA+LOGISTIC+INDONESIA,+Jl.+Perjuangan+No.11F,+RT.1%2FRW.7,+Kb.+Jeruk,+Kec.+Kb.+Jeruk,+Kota+Jakarta+Barat,+Daerah+Khusus+Ibukota+Jakarta+11530/Kosan+40,+RQ47%2BHQ6,+RT.9%2FRW.10,+Kb.+Jeruk,+Kec.+Kb.+Jeruk,+Kota+Jakarta+Barat,+Daerah+Khusus+Ibukota+Jakarta+11530/@-6.1937755,106.7610947,911m/data=!3m1!1e3!4m13!4m12!1m5!1m1!1s0x2e69f7006d60d671:0xb3bb7fef6b2b468f!2m2!1d106.7590156!2d-6.1910954!1m5!1m1!1s0x2e69f7d805b725e3:0x27c9dea71249acb3!2m2!1d106.76438!2d-6.1936068?entry=ttu&g_ep=EgoyMDI2MTAwNy4wIKXMDSoASAFQAw%3D%3D"
                                 target="_blank"
-                                class="text-sm font-semibold text-slate-900 transition hover:text-brand-primary">Jakarta,
+                                class="hover:text-brand-primary text-sm font-semibold text-slate-900 transition">Jakarta,
                                 Indonesia</a>
                         </div>
                     </div>
@@ -61,7 +61,7 @@
             <!-- Kolom Kanan: Card WhatsApp CTA -->
             <div class="lg:col-span-7">
                 <div
-                    class="flex flex-col items-center justify-center rounded-2xl border border-slate-200/90 bg-white p-8 text-center shadow-xl shadow-slate-200/50 sm:p-12">
+                    class="flex flex-col items-center justify-center rounded-2xl border border-slate-200/90 bg-white p-6 text-center shadow-xl shadow-slate-200/50 sm:p-10 lg:p-12">
                     <div
                         class="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl border border-emerald-200 bg-emerald-50 text-emerald-700 shadow-sm">
                         <svg class="h-8 w-8 fill-current" viewBox="0 0 24 24">
@@ -88,16 +88,10 @@
                         </svg>
                         <span>{{ __("messages.contact.card_btn") }}</span>
                     </a>
-
-                    <!-- Jaminan Respons -->
-                    <div class="mt-6 flex items-center justify-center gap-2 text-xs text-slate-600">
-                        <span class="h-2 w-2 animate-pulse rounded-full bg-emerald-500"></span>
-                        <span>{{ __("messages.contact.response_time") }}
-                            <strong class="text-slate-800">{{ __("messages.contact.response_mins") }}</strong></span>
-                    </div>
                 </div>
             </div>
 
         </div>
     </div>
 </section>
+

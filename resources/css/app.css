@@ -15,3 +15,12 @@
     --color-brand-surface: #0B1C3D;
     --color-brand-border: #142B59;
 }
+
+.scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+    display: none;
+}

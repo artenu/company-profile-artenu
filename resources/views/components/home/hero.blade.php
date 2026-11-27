@@ -1,5 +1,5 @@
 <!-- HERO SECTION -->
-<section id="hero" class="md:pt-25 relative overflow-hidden border-b border-slate-200/70 pb-24 pt-20 md:pb-32">
+<section id="hero" class="relative overflow-hidden border-b border-slate-200/70 pb-24 pt-20 md:py-32">
     <div class="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
 
         <!-- Trust Badge -->
@@ -11,31 +11,31 @@
 
         <!-- Headline -->
         <h1
-            class="mx-auto max-w-4xl text-4xl font-extrabold leading-[1.12] tracking-tight text-slate-950 sm:text-6xl lg:text-7xl">
+            class="mx-auto max-w-4xl text-3xl font-extrabold leading-tight tracking-tight text-slate-950 sm:text-5xl lg:text-6xl xl:text-7xl">
             {{ __("messages.hero.title_1") }} <span
                 class="text-brand-primary underline decoration-slate-200 decoration-wavy decoration-2 underline-offset-8">{{ __("messages.hero.title_highlight") }}</span>
         </h1>
 
         <!-- Subheadline -->
-        <p class="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-slate-600 sm:text-xl">
+        <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-600 sm:mt-8 sm:text-lg lg:text-xl">
             {{ __("messages.hero.subtitle") }}
         </p>
 
         <!-- Actions -->
-        <div class="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
+        <div class="mt-8 flex flex-col justify-center gap-3 sm:mt-10 sm:flex-row sm:gap-4">
             <a href="#kontak"
-                class="bg-brand-primary shadow-brand-primary/20 hover:bg-brand-hover rounded-xl px-6 py-3.5 text-sm font-semibold text-white shadow-md transition">
+                class="bg-brand-primary shadow-brand-primary/20 hover:bg-brand-hover inline-flex w-full items-center justify-center rounded-xl px-6 py-3.5 text-sm font-semibold text-white shadow-md transition sm:w-auto">
                 {{ __("messages.hero.cta_primary") }}
             </a>
             <a href="#portofolio"
-                class="rounded-xl border border-slate-200 bg-white px-6 py-3.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-50">
+                class="inline-flex w-full items-center justify-center rounded-xl border border-slate-200 bg-white px-6 py-3.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 sm:w-auto">
                 {{ __("messages.hero.cta_secondary") }}
             </a>
         </div>
 
         <!-- Value Highlights Bar -->
         <div
-            class="mx-auto mt-20 grid max-w-4xl grid-cols-2 gap-8 border-t border-slate-200/80 pt-10 text-center md:grid-cols-4">
+            class="mx-auto mt-14 grid max-w-4xl grid-cols-2 gap-6 border-t border-slate-200/80 pt-8 text-center sm:mt-20 sm:gap-8 sm:pt-10 md:grid-cols-4">
             <div>
                 <div class="text-2xl font-bold tracking-tight text-slate-900">{{ __("messages.hero.stat_1_title") }}
                 </div>

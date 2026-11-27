@@ -1,24 +1,34 @@
 <!-- SECTION LAYANAN -->
-<section id="layanan" class="border-brand-border/40 bg-brand-dark border-b py-24">
+<section id="layanan" class="border-brand-border/40 bg-brand-dark relative min-h-fit overflow-hidden border-b py-16 sm:py-20 lg:py-28">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="mb-16 max-w-2xl">
+
+        <!-- Header Layanan -->
+        <div class="mb-10 sm:mb-16 max-w-2xl">
             <span
                 class="mb-2 block font-mono text-xs font-bold uppercase tracking-widest text-sky-400">{{ __("messages.services.tag") }}</span>
-            <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">{{ __("messages.services.title") }}
+            <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+                {{ __("messages.services.title") }}
             </h2>
-            <p class="mt-3 text-slate-300">{{ __("messages.services.subtitle") }}</p>
+            <p class="mt-3 text-sm sm:text-base text-slate-300">{{ __("messages.services.subtitle") }}</p>
         </div>
 
-        <div class="grid max-w-6xl grid-cols-1 gap-8 md:grid-cols-3">
-            <!-- 01: Web & App Development -->
+        <!-- 3 Core Services Cards -->
+        <div class="grid max-w-6xl grid-cols-1 gap-6 sm:gap-8 md:grid-cols-3">
+
+            <!-- 01: Web, App Development & EAI -->
             <a href="#kontak"
-                class="hover:border-brand-primary/40 hover:shadow-brand-primary/10 group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-[#FBFBFA] p-8 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:bg-white hover:shadow-2xl">
+                class="hover:border-brand-primary/40 hover:shadow-brand-primary/10 group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-[#FBFBFA] p-6 sm:p-8 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:bg-white hover:shadow-2xl">
                 <div>
+                    <!-- Icon: Web & Mobile App Development -->
                     <div
                         class="bg-brand-primary shadow-brand-primary/20 group-hover:shadow-brand-primary/30 mb-6 flex h-12 w-12 items-center justify-center rounded-xl text-white shadow-md transition-all duration-300 group-hover:scale-110 group-hover:shadow-lg">
                         <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                            <rect x="2" y="3" width="13" height="9" rx="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15h7M8.5 12v3" />
+                            <rect x="14" y="8" width="8" height="13" rx="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <circle cx="18" cy="18.5" r="0.75" fill="currentColor" />
                         </svg>
                     </div>
                     <h3 class="group-hover:text-brand-primary mb-3 text-xl font-bold text-slate-900 transition-colors">
@@ -38,15 +48,16 @@
                 </div>
             </a>
 
-            <!-- 02: Integrasi Sistem -->
+            <!-- 02: IT Consulting -->
             <a href="#kontak"
-                class="hover:border-brand-primary/40 hover:shadow-brand-primary/10 group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-[#FBFBFA] p-8 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:bg-white hover:shadow-2xl">
+                class="hover:border-brand-primary/40 hover:shadow-brand-primary/10 group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-[#FBFBFA] p-6 sm:p-8 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:bg-white hover:shadow-2xl">
                 <div>
+                    <!-- Icon: Strategic Advisory & Consulting -->
                     <div
                         class="group-hover:bg-brand-primary group-hover:shadow-brand-primary/30 mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-slate-900 text-white shadow-md shadow-slate-900/10 transition-all duration-300 group-hover:scale-110 group-hover:shadow-lg">
                         <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
                         </svg>
                     </div>
                     <h3 class="group-hover:text-brand-primary mb-3 text-xl font-bold text-slate-900 transition-colors">
@@ -66,15 +77,16 @@
                 </div>
             </a>
 
-            <!-- 03: Dashboard Monitoring -->
+            <!-- 03: IT Outsourcing & Recruitment -->
             <a href="#kontak"
-                class="hover:border-brand-primary/40 hover:shadow-brand-primary/10 group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-[#FBFBFA] p-8 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:bg-white hover:shadow-2xl">
+                class="hover:border-brand-primary/40 hover:shadow-brand-primary/10 group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-[#FBFBFA] p-6 sm:p-8 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:bg-white hover:shadow-2xl">
                 <div>
+                    <!-- Icon: IT Talent Pool, Team & Recruitment -->
                     <div
                         class="group-hover:bg-brand-primary group-hover:shadow-brand-primary/30 mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-slate-900 text-white shadow-md shadow-slate-900/10 transition-all duration-300 group-hover:scale-110 group-hover:shadow-lg">
                         <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                                d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
                         </svg>
                     </div>
                     <h3 class="group-hover:text-brand-primary mb-3 text-xl font-bold text-slate-900 transition-colors">

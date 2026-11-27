@@ -1,9 +1,13 @@
 <footer class="border-t border-slate-200/80 bg-white">
-    <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 gap-12 md:grid-cols-4">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:py-16 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-4 sm:gap-10 lg:gap-12">
+
+            @php
+                $homePrefix = request()->routeIs('home') ? '' : route('home');
+            @endphp
 
             <div class="space-y-4 md:col-span-2">
-                <a href="/" class="inline-block transition-opacity hover:opacity-90" aria-label="Artenu">
+                <a href="{{ route('home') }}" class="inline-block transition-opacity hover:opacity-90" aria-label="Artenu">
                     <img src="{{ asset("images/logo.png") }}" alt="Artenu" class="h-8 w-auto sm:h-9">
                 </a>
                 <p class="max-w-sm text-sm leading-relaxed text-slate-600">
@@ -15,15 +19,18 @@
                 <p class="mb-4 font-mono text-xs font-bold uppercase tracking-wider text-slate-900">
                     {{ __("messages.footer.nav_title") }}</p>
                 <ul class="space-y-2.5 text-sm text-slate-600">
-                    <li><a href="#layanan"
+                    <li><a href="{{ $homePrefix }}#layanan"
                             class="hover:text-brand-primary transition">{{ __("messages.nav.services") }}</a>
                     </li>
-                    <li><a href="#portofolio"
+                    <li><a href="{{ $homePrefix }}#portofolio"
                             class="hover:text-brand-primary transition">{{ __("messages.nav.case_studies") }}</a></li>
-                    <li><a href="#tentang"
+                    <li><a href="{{ $homePrefix }}#tentang"
                             class="hover:text-brand-primary transition">{{ __("messages.nav.about") }}</a>
                     </li>
-                    <li><a href="#kontak"
+                    <li><a href="{{ route('careers') }}"
+                            class="hover:text-brand-primary transition">{{ __("messages.nav.careers") }}</a>
+                    </li>
+                    <li><a href="{{ $homePrefix }}#kontak"
                             class="hover:text-brand-primary transition">{{ __("messages.nav.contact") }}</a>
                     </li>
                 </ul>
