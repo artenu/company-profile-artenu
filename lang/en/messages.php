@@ -7,7 +7,7 @@ return [
         'approach' => 'Approach',
         'case_studies' => 'Solutions',
         'about' => 'About Us',
-        'about_company' => 'About Artenu',
+        'about_company' => 'About Us',
         'careers' => 'Careers',
         'contact' => 'Contact',
         'cta' => 'Start Consultation',
