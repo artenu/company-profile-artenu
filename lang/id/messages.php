@@ -7,7 +7,7 @@ return [
         'approach' => 'Pendekatan',
         'case_studies' => 'Solusi',
         'about' => 'Tentang Kami',
-        'about_company' => 'Tentang Artenu',
+        'about_company' => 'Tentang Kami',
         'careers' => 'Karir',
         'contact' => 'Kontak',
         'cta' => 'Mulai Konsultasi',
@@ -33,7 +33,7 @@ return [
         'stat_4_desc' => 'Arsitektur modular cloud-native yang siap berkembang',
     ],
     'about' => [
-        'tag' => '01 / TENTANG ARTENU',
+        'tag' => '01 / TENTANG KAMI',
         'title' => 'Dedikasi pada Kualitas Rekayasa & Keberhasilan Jangka Panjang',
         'desc_1' => 'Artenu didirikan oleh para praktisi software engineering yang meyakini bahwa perangkat lunak bernilai tinggi bukan sekadar kode yang berjalan, melainkan fondasi kokoh yang tetap mudah dirawat dan berkembang lancar bersama organisasi Anda.',
         'desc_2' => 'Kami beroperasi dengan transparansi penuh, siklus iteratif yang cepat (Agile), serta dokumentasi teknis komprehensif yang menjamin 100% kepemilikan kode di tangan Anda tanpa vendor lock-in.',
