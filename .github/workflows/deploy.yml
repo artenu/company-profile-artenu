@@ -48,6 +48,9 @@ jobs:
         run: |
           printf 'ErrorDocument 404 /404.html\nOptions -Indexes\n' > dist/.htaccess
 
+      - name: Remove empty files (FTPS fails on 0-byte uploads)
+        run: find dist -type f -empty -print -delete
+
       - name: Deploy via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
