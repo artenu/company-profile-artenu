@@ -5,7 +5,7 @@
 <x-layout :title="$pageTitle" :description="$pageDesc">
     <!-- CAREERS HERO SECTION -->
     <section
-        class="border-brand-border/40 bg-brand-dark relative flex min-h-[calc(100vh-5rem)] flex-col justify-center overflow-hidden border-b py-16 text-start sm:py-24 lg:py-28">
+        class="border-brand-border/40 bg-brand-dark relative flex min-h-[calc(100vh-5rem)] flex-col justify-center overflow-hidden border-b text-start">
         <!-- Subtle Ambient Background Glows & Grid -->
         <div class="bg-brand-primary/20 pointer-events-none absolute -left-24 top-0 h-96 w-96 rounded-full blur-3xl">
         </div>
@@ -14,8 +14,7 @@
             class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:32px_32px]">
         </div>
 
-        <div
-            class="relative z-10 mx-auto h-screen w-full max-w-7xl px-4 py-16 text-start sm:px-6 sm:py-24 lg:px-8 lg:py-28">
+        <div class="relative z-10 mx-auto flex h-screen w-full max-w-7xl flex-col justify-center px-4 text-start">
             <div class="max-w-3xl">
                 <h1 class="text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
                     {{ __('messages.careers.title') }}
