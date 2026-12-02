@@ -3,8 +3,8 @@
  *
  * Imports and initializes page-specific scripts for the Home page.
  */
-import { initTechCarousel } from './tech-carousel';
-import { initProductsShowcase } from './products-showcase';
+import { initTechCarousel } from "./tech-carousel";
+import { initProductsShowcase } from "./products-showcase";
 
 export function initHomePage() {
     initTechCarousel();
@@ -12,4 +12,3 @@ export function initHomePage() {
 }
 
 export default initHomePage;
-
