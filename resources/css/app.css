@@ -8,12 +8,12 @@
         "Instrument Sans", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
         "Segoe UI Symbol", "Noto Color Emoji";
 
-    --color-brand-primary: #00296B;
-    --color-brand-hover: #001F52;
+    --color-brand-primary: #00296b;
+    --color-brand-hover: #001f52;
     --color-brand-dark: #051026;
     --color-brand-midnight: #020817;
-    --color-brand-surface: #0B1C3D;
-    --color-brand-border: #142B59;
+    --color-brand-surface: #0b1c3d;
+    --color-brand-border: #142b59;
 }
 
 .scrollbar-none {

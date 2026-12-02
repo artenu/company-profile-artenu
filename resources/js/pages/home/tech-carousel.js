@@ -75,7 +75,7 @@ function wrapScrollPosition(track, period) {
 function smoothScrollBy(track, amount) {
     const period = getPeriod(track);
     if (period <= 0) {
-        track.scrollBy({ left: amount, behavior: 'smooth' });
+        track.scrollBy({ left: amount, behavior: "smooth" });
         return;
     }
 
@@ -90,7 +90,7 @@ function smoothScrollBy(track, amount) {
         track.scrollLeft -= period;
     }
 
-    track.scrollBy({ left: amount, behavior: 'smooth' });
+    track.scrollBy({ left: amount, behavior: "smooth" });
 }
 
 /**
@@ -171,16 +171,16 @@ class TrackController {
         const track = this.track;
 
         // Mouse Drag-To-Scroll
-        track.addEventListener('mousedown', (e) => {
+        track.addEventListener("mousedown", (e) => {
             this.isDown = true;
             this.pause(0);
             this.startX = e.pageX - track.offsetLeft;
             this.scrollLeftStart = track.scrollLeft;
-            track.classList.add('cursor-grabbing');
-            track.classList.remove('cursor-grab');
+            track.classList.add("cursor-grabbing");
+            track.classList.remove("cursor-grab");
         });
 
-        window.addEventListener('mousemove', (e) => {
+        window.addEventListener("mousemove", (e) => {
             if (!this.isDown) return;
             e.preventDefault();
             const x = e.pageX - track.offsetLeft;
@@ -196,49 +196,65 @@ class TrackController {
             }
         });
 
-        window.addEventListener('mouseup', () => {
+        window.addEventListener("mouseup", () => {
             if (this.isDown) {
                 this.isDown = false;
-                track.classList.remove('cursor-grabbing');
-                track.classList.add('cursor-grab');
+                track.classList.remove("cursor-grabbing");
+                track.classList.add("cursor-grab");
                 this.pause(1800);
             }
         });
 
         // Touch swipe support (Mobile & Tablet)
-        track.addEventListener('touchstart', () => {
-            this.pause(0);
-        }, { passive: true });
+        track.addEventListener(
+            "touchstart",
+            () => {
+                this.pause(0);
+            },
+            { passive: true }
+        );
 
-        track.addEventListener('touchend', () => {
-            this.pause(2000);
-        }, { passive: true });
+        track.addEventListener(
+            "touchend",
+            () => {
+                this.pause(2000);
+            },
+            { passive: true }
+        );
 
         // Wheel and horizontal trackpad gestures
-        track.addEventListener('wheel', (e) => {
-            if (Math.abs(e.deltaX) > 0 || e.shiftKey) {
-                this.pause(2200);
-            }
-        }, { passive: true });
+        track.addEventListener(
+            "wheel",
+            (e) => {
+                if (Math.abs(e.deltaX) > 0 || e.shiftKey) {
+                    this.pause(2200);
+                }
+            },
+            { passive: true }
+        );
 
         // Hover pause
-        track.addEventListener('mouseenter', () => {
+        track.addEventListener("mouseenter", () => {
             this.pause(0);
         });
 
-        track.addEventListener('mouseleave', () => {
+        track.addEventListener("mouseleave", () => {
             if (!this.isDown) {
                 this.pause(800);
             }
         });
 
         // Passive scroll event to continuously maintain safe bounds
-        track.addEventListener('scroll', () => {
-            const period = getPeriod(track);
-            if (period > 0) {
-                wrapScrollPosition(track, period);
-            }
-        }, { passive: true });
+        track.addEventListener(
+            "scroll",
+            () => {
+                const period = getPeriod(track);
+                if (period > 0) {
+                    wrapScrollPosition(track, period);
+                }
+            },
+            { passive: true }
+        );
     }
 
     destroy() {
@@ -253,10 +269,10 @@ class TrackController {
  * Initializes the Tech Carousel for the Services section on the Home page.
  */
 export function initTechCarousel() {
-    const track1 = document.getElementById('tech-track-1');
-    const track2 = document.getElementById('tech-track-2');
-    const prevBtn = document.getElementById('tech-carousel-prev');
-    const nextBtn = document.getElementById('tech-carousel-next');
+    const track1 = document.getElementById("tech-track-1");
+    const track2 = document.getElementById("tech-track-2");
+    const prevBtn = document.getElementById("tech-carousel-prev");
+    const nextBtn = document.getElementById("tech-carousel-next");
 
     // Return early if carousel elements are not on this page
     if (!track1 && !track2) return;
@@ -265,21 +281,21 @@ export function initTechCarousel() {
     const ctrl2 = track2 ? new TrackController(track2, ROW2_SPEED) : null;
 
     if (prevBtn) {
-        prevBtn.addEventListener('click', () => {
+        prevBtn.addEventListener("click", () => {
             if (ctrl1) ctrl1.scrollBy(-DEFAULT_SCROLL_STEP);
             if (ctrl2) ctrl2.scrollBy(DEFAULT_SCROLL_STEP);
         });
     }
 
     if (nextBtn) {
-        nextBtn.addEventListener('click', () => {
+        nextBtn.addEventListener("click", () => {
             if (ctrl1) ctrl1.scrollBy(DEFAULT_SCROLL_STEP);
             if (ctrl2) ctrl2.scrollBy(-DEFAULT_SCROLL_STEP);
         });
     }
 
     // Handle window resize dynamically
-    window.addEventListener('resize', () => {
+    window.addEventListener("resize", () => {
         [track1, track2].forEach((track) => {
             if (!track) return;
             const period = getPeriod(track);
@@ -291,4 +307,3 @@ export function initTechCarousel() {
 }
 
 export default initTechCarousel;
-

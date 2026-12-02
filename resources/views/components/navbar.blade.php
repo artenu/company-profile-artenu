@@ -1,8 +1,8 @@
-<header class="fixed inset-0 left-0 right-0 z-50 h-fit border-b border-slate-200/80 bg-[#FBFBFA]/90 backdrop-blur-md">
-    <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+<header class="sticky top-0 z-50 border-b border-slate-200/80 bg-[#FBFBFA]/90 backdrop-blur-md">
+    <div class="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
 
         <!-- Brand Logo -->
-        <a href="{{ route('home') }}" class="group flex items-center transition-opacity hover:opacity-90"
+        <a href="{{ route('home') }}" class="group flex shrink-0 items-center transition-opacity hover:opacity-90"
             aria-label="Artenu">
             <img src="{{ asset('images/logo.png') }}" alt="Artenu"
                 class="h-8 w-auto transition-transform duration-200 group-hover:scale-[1.02] sm:h-9">
@@ -14,24 +14,24 @@
         @endphp
 
         <!-- Desktop Navigation -->
-        <nav class="hidden items-center gap-8 text-sm font-medium text-slate-700 md:flex">
+        <nav class="hidden items-center gap-5 text-sm font-medium text-slate-700 lg:flex xl:gap-7">
             <a href="{{ $homePrefix }}#hero"
-                class="hover:text-brand-primary transition-colors">{{ __('messages.nav.home') }}</a>
-            <a href="{{ $homePrefix }}#tentang" class="hover:text-brand-primary transition-colors">
+                class="hover:text-brand-primary whitespace-nowrap transition-colors">{{ __('messages.nav.home') }}</a>
+            <a href="{{ $homePrefix }}#tentang" class="hover:text-brand-primary whitespace-nowrap transition-colors">
                 <span>{{ __('messages.nav.about_company') }}</span>
             </a>
             <a href="{{ $homePrefix }}#pendekatan"
-                class="hover:text-brand-primary transition-colors">{{ __('messages.nav.approach') }}</a>
+                class="hover:text-brand-primary whitespace-nowrap transition-colors">{{ __('messages.nav.approach') }}</a>
             <a href="{{ $homePrefix }}#layanan"
-                class="hover:text-brand-primary transition-colors">{{ __('messages.nav.services') }}</a>
+                class="hover:text-brand-primary whitespace-nowrap transition-colors">{{ __('messages.nav.services') }}</a>
             <a href="{{ $homePrefix }}#portofolio"
-                class="hover:text-brand-primary transition-colors">{{ __('messages.nav.case_studies') }}</a>
+                class="hover:text-brand-primary whitespace-nowrap transition-colors">{{ __('messages.nav.case_studies') }}</a>
             <a href="{{ route('careers') }}"
-                class="hover:text-brand-primary transition-colors">{{ __('messages.nav.careers') }}</a>
+                class="{{ $isCareers ? 'text-brand-primary font-semibold' : '' }} hover:text-brand-primary whitespace-nowrap transition-colors">{{ __('messages.nav.careers') }}</a>
         </nav>
 
         <!-- CTA Actions & Language Switcher -->
-        <div class="flex items-center gap-3">
+        <div class="flex shrink-0 items-center gap-2 sm:gap-3">
             <!-- Language Switcher Pill -->
             <div
                 class="shadow-xs flex items-center rounded-xl border border-slate-200/90 bg-white p-1 text-xs font-bold">
@@ -48,16 +48,16 @@
             </div>
 
             <a href="{{ $homePrefix }}#kontak"
-                class="hover:text-brand-primary rounded-lg px-3 py-2 text-sm font-semibold transition-colors hover:bg-white">{{ __('messages.nav.contact') }}</a>
+                class="hover:text-brand-primary hidden whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold transition-colors hover:bg-white lg:inline-flex">{{ __('messages.nav.contact') }}</a>
 
             <a href="{{ $homePrefix }}#kontak"
-                class="bg-brand-primary hover:bg-brand-hover hidden items-center justify-center rounded-xl px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:shadow sm:inline-flex">
+                class="bg-brand-primary hover:bg-brand-hover hidden items-center justify-center whitespace-nowrap rounded-xl px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:shadow sm:inline-flex">
                 {{ __('messages.nav.cta') }}
             </a>
 
             <!-- Mobile Menu Button -->
             <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu"
-                class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 shadow-sm transition hover:bg-slate-50 md:hidden">
+                class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 shadow-sm transition hover:bg-slate-50 lg:hidden">
                 <svg id="hamburger-icon" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
                     stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
@@ -71,7 +71,8 @@
     </div>
 
     <!-- Mobile Navigation Drawer -->
-    <div id="mobile-menu" class="hidden border-b border-slate-200/80 bg-[#FBFBFA] px-4 pb-6 pt-2 md:hidden">
+    <div id="mobile-menu"
+        class="hidden max-h-[calc(100vh-5rem)] overflow-y-auto border-b border-slate-200/80 bg-[#FBFBFA] px-4 pb-6 pt-2 lg:hidden">
         <nav class="flex flex-col space-y-1.5 font-medium text-slate-700">
             <a href="{{ $homePrefix }}#hero"
                 class="mobile-nav-link hover:text-brand-primary rounded-lg px-3.5 py-2.5 transition hover:bg-slate-100">{{ __('messages.nav.home') }}</a>
@@ -94,7 +95,6 @@
                     <a href="{{ route('careers') }}"
                         class="mobile-nav-link {{ $isCareers ? 'text-brand-primary bg-slate-100 font-semibold' : '' }} hover:text-brand-primary flex items-center justify-between rounded-lg px-3 py-2 text-sm transition hover:bg-slate-100">
                         <span>{{ __('messages.nav.careers') }}</span>
-
                     </a>
                 </div>
             </div>
@@ -196,4 +196,3 @@
         });
     </script>
 </header>
-

@@ -6,4 +6,3 @@
     <x-home.case-studies />
     <x-home.contact />
 </x-layout>
-

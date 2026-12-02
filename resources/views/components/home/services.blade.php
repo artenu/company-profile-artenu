@@ -1,15 +1,16 @@
 <!-- SECTION LAYANAN -->
-<section id="layanan" class="border-brand-border/40 bg-brand-dark relative min-h-fit overflow-hidden border-b py-16 sm:py-20 lg:py-28">
+<section id="layanan"
+    class="border-brand-border/40 bg-brand-dark relative min-h-fit overflow-hidden border-b py-16 sm:py-20 lg:py-28">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
         <!-- Header Layanan -->
-        <div class="mb-10 sm:mb-16 max-w-2xl">
+        <div class="mb-10 max-w-2xl sm:mb-16">
             <span
-                class="mb-2 block font-mono text-xs font-bold uppercase tracking-widest text-sky-400">{{ __("messages.services.tag") }}</span>
+                class="mb-2 block font-mono text-xs font-bold uppercase tracking-widest text-sky-400">{{ __('messages.services.tag') }}</span>
             <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-                {{ __("messages.services.title") }}
+                {{ __('messages.services.title') }}
             </h2>
-            <p class="mt-3 text-sm sm:text-base text-slate-300">{{ __("messages.services.subtitle") }}</p>
+            <p class="mt-3 text-sm text-slate-300 sm:text-base">{{ __('messages.services.subtitle') }}</p>
         </div>
 
         <!-- 3 Core Services Cards -->
@@ -17,7 +18,7 @@
 
             <!-- 01: Web, App Development & EAI -->
             <a href="#kontak"
-                class="hover:border-brand-primary/40 hover:shadow-brand-primary/10 group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-[#FBFBFA] p-6 sm:p-8 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:bg-white hover:shadow-2xl">
+                class="hover:border-brand-primary/40 hover:shadow-brand-primary/10 group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-[#FBFBFA] p-6 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:bg-white hover:shadow-2xl sm:p-8">
                 <div>
                     <!-- Icon: Web & Mobile App Development -->
                     <div
@@ -32,25 +33,25 @@
                         </svg>
                     </div>
                     <h3 class="group-hover:text-brand-primary mb-3 text-xl font-bold text-slate-900 transition-colors">
-                        {{ __("messages.services.items.web.title") }}
+                        {{ __('messages.services.items.web.title') }}
                     </h3>
                     <p class="text-sm leading-relaxed text-slate-600">
-                        {{ __("messages.services.items.web.desc") }}
+                        {{ __('messages.services.items.web.desc') }}
                     </p>
                 </div>
                 <div
                     class="text-brand-primary mt-8 flex items-center justify-between border-t border-slate-200/60 pt-4 text-xs font-semibold">
-                    <span>{{ __("messages.services.items.web.tags") }}</span>
+                    <span>{{ __('messages.services.items.web.tags') }}</span>
                     <span
                         class="group-hover:text-brand-primary inline-flex items-center gap-1 font-bold text-slate-900 transition-all duration-200 group-hover:translate-x-1">
-                        {{ __("messages.services.consult") }} &rarr;
+                        {{ __('messages.services.consult') }} &rarr;
                     </span>
                 </div>
             </a>
 
             <!-- 02: IT Consulting -->
             <a href="#kontak"
-                class="hover:border-brand-primary/40 hover:shadow-brand-primary/10 group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-[#FBFBFA] p-6 sm:p-8 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:bg-white hover:shadow-2xl">
+                class="hover:border-brand-primary/40 hover:shadow-brand-primary/10 group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-[#FBFBFA] p-6 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:bg-white hover:shadow-2xl sm:p-8">
                 <div>
                     <!-- Icon: Strategic Advisory & Consulting -->
                     <div
@@ -61,25 +62,25 @@
                         </svg>
                     </div>
                     <h3 class="group-hover:text-brand-primary mb-3 text-xl font-bold text-slate-900 transition-colors">
-                        {{ __("messages.services.items.integration.title") }}
+                        {{ __('messages.services.items.integration.title') }}
                     </h3>
                     <p class="text-sm leading-relaxed text-slate-600">
-                        {{ __("messages.services.items.integration.desc") }}
+                        {{ __('messages.services.items.integration.desc') }}
                     </p>
                 </div>
                 <div
                     class="text-brand-primary mt-8 flex items-center justify-between border-t border-slate-200/60 pt-4 text-xs font-semibold">
-                    <span>{{ __("messages.services.items.integration.tags") }}</span>
+                    <span>{{ __('messages.services.items.integration.tags') }}</span>
                     <span
                         class="group-hover:text-brand-primary inline-flex items-center gap-1 font-bold text-slate-900 transition-all duration-200 group-hover:translate-x-1">
-                        {{ __("messages.services.consult") }} &rarr;
+                        {{ __('messages.services.consult') }} &rarr;
                     </span>
                 </div>
             </a>
 
             <!-- 03: IT Outsourcing & Recruitment -->
             <a href="#kontak"
-                class="hover:border-brand-primary/40 hover:shadow-brand-primary/10 group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-[#FBFBFA] p-6 sm:p-8 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:bg-white hover:shadow-2xl">
+                class="hover:border-brand-primary/40 hover:shadow-brand-primary/10 group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-[#FBFBFA] p-6 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:bg-white hover:shadow-2xl sm:p-8">
                 <div>
                     <!-- Icon: IT Talent Pool, Team & Recruitment -->
                     <div
@@ -90,22 +91,21 @@
                         </svg>
                     </div>
                     <h3 class="group-hover:text-brand-primary mb-3 text-xl font-bold text-slate-900 transition-colors">
-                        {{ __("messages.services.items.dashboard.title") }}
+                        {{ __('messages.services.items.dashboard.title') }}
                     </h3>
                     <p class="text-sm leading-relaxed text-slate-600">
-                        {{ __("messages.services.items.dashboard.desc") }}
+                        {{ __('messages.services.items.dashboard.desc') }}
                     </p>
                 </div>
                 <div
                     class="text-brand-primary mt-8 flex items-center justify-between border-t border-slate-200/60 pt-4 text-xs font-semibold">
-                    <span>{{ __("messages.services.items.dashboard.tags") }}</span>
+                    <span>{{ __('messages.services.items.dashboard.tags') }}</span>
                     <span
                         class="group-hover:text-brand-primary inline-flex items-center gap-1 font-bold text-slate-900 transition-all duration-200 group-hover:translate-x-1">
-                        {{ __("messages.services.consult") }} &rarr;
+                        {{ __('messages.services.consult') }} &rarr;
                     </span>
                 </div>
             </a>
         </div>
     </div>
 </section>
-

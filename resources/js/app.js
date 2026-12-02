@@ -1,10 +1,10 @@
 /**
  * Main Application JavaScript Entry Point
  */
-import { initHomePage } from './pages/home';
-import { initCareersPage } from './pages/careers';
+import { initHomePage } from "./pages/home";
+import { initCareersPage } from "./pages/careers";
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener("DOMContentLoaded", () => {
     initHomePage();
     initCareersPage();
 });
