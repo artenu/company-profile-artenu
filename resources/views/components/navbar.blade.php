@@ -1,4 +1,4 @@
-<header class="sticky top-0 z-50 border-b border-slate-200/80 bg-[#FBFBFA]/90 backdrop-blur-md">
+<header class="fixed inset-x-0 top-0 z-50 border-b border-slate-200/80 bg-[#FBFBFA]/90 backdrop-blur-md">
     <div class="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
 
         <!-- Brand Logo -->

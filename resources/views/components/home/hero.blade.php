@@ -1,5 +1,6 @@
 <!-- HERO SECTION -->
-<section id="hero" class="relative overflow-hidden border-b border-slate-200/70 pb-24 pt-5 md:py-20">
+<section id="hero"
+    class="md:pb-50 md:pt-42 pt-30 sm:pt-30 relative overflow-hidden border-b border-slate-200/70 pb-20">
     <div class="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
 
         <!-- Trust Badge -->
