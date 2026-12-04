@@ -23,28 +23,24 @@
                     'key' => 'atms',
                     'icon' =>
                         '<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="6" /><circle cx="12" cy="7" r="1.8" fill="currentColor" /><circle cx="12" cy="12" r="1.8" fill="currentColor" /><circle cx="12" cy="17" r="1.8" fill="currentColor" /></svg>',
-                    'url_mock' => 'atms.artenuteknologi.com/dashboard',
                     'data' => __('messages.products.items.atms'),
                 ],
                 'fms' => [
                     'key' => 'fms',
                     'icon' =>
                         '<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /><path d="M15 18H9" /><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14v10" /><circle cx="7" cy="18" r="2" /><circle cx="17" cy="18" r="2" /></svg>',
-                    'url_mock' => 'fms.artenuteknologi.com/digital-twin',
                     'data' => __('messages.products.items.fms'),
                 ],
                 'ass' => [
                     'key' => 'ass',
                     'icon' =>
                         '<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2" /><polyline points="2 17 12 22 22 17" /><polyline points="2 12 12 17 22 12" /></svg>',
-                    'url_mock' => 'ass.artenuteknologi.com/hr-radar',
                     'data' => __('messages.products.items.ass'),
                 ],
                 'monitoring' => [
                     'key' => 'monitoring',
                     'icon' =>
                         '<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18" /><path d="m19 9-5 5-4-4-3 3" /><circle cx="19" cy="9" r="1.5" fill="currentColor" /></svg>',
-                    'url_mock' => 'grafana.artenuteknologi.com/single-dashboard',
                     'data' => __('messages.products.items.monitoring'),
                 ],
             ];
@@ -116,16 +112,6 @@
                                             <span class="h-2.5 w-2.5 rounded-full bg-amber-500/80 sm:h-3 sm:w-3"></span>
                                             <span
                                                 class="h-2.5 w-2.5 rounded-full bg-emerald-500/80 sm:h-3 sm:w-3"></span>
-                                        </div>
-                                        <div
-                                            class="flex min-w-0 items-center gap-1.5 rounded-md bg-slate-900 px-2 py-1 font-mono text-[10px] text-slate-400 sm:gap-2 sm:px-3 sm:text-[11px]">
-                                            <svg class="h-3 w-3 shrink-0 text-slate-500" fill="none"
-                                                viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                                <path stroke-linecap="round" stroke-linejoin="round"
-                                                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                                            </svg>
-                                            <span
-                                                class="max-w-[160px] truncate sm:max-w-xs md:max-w-none">https://{{ $p['url_mock'] }}</span>
                                         </div>
                                         <div class="hidden w-12 sm:block"></div>
                                     </div>
