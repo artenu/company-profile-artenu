@@ -5,8 +5,16 @@
     $siteUrl = 'https://artenu.id';
     $locale = app()->getLocale();
 
-    $metaTitle = $title ?? ($locale === 'en' ? 'Artha Teknologi — IT Consultant & Software Engineering' : 'Artha Teknologi — Konsultan IT & Rekayasa Perangkat Lunak');
-    $metaDescription = $description ?? ($locale === 'en' ? 'Trusted software engineering and digital transformation partner for startups and enterprises.' : 'Mitra rekayasa perangkat lunak dan transformasi digital terpercaya untuk Startup, UKM, Enterprise, dan Pemerintah.');
+    $metaTitle =
+        $title ??
+        ($locale === 'en'
+            ? 'Artha Teknologi — IT Consultant & Software Engineering'
+            : 'Artha Teknologi — Konsultan IT & Rekayasa Perangkat Lunak');
+    $metaDescription =
+        $description ??
+        ($locale === 'en'
+            ? 'Trusted software engineering and digital transformation partner for startups and enterprises.'
+            : 'Mitra rekayasa perangkat lunak dan transformasi digital terpercaya untuk Startup, UKM, Enterprise, dan Pemerintah.');
 
     // Must match the paths written by `php artisan site:export`.
     $pagePath = $page === 'careers' ? 'careers/' : '';
