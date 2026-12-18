@@ -70,6 +70,11 @@ class ExportStaticSite extends Command
             }
         }
 
+        // Google Search Console HTML verification file(s), e.g. public/google1234abcd.html
+        foreach (File::glob(public_path('google*.html')) as $verificationFile) {
+            File::copy($verificationFile, $distPath . '/' . basename($verificationFile));
+        }
+
         // 4. Render English Version (Default / index.html)
         $this->info('📄 Generating English static page (index.html)...');
         app()->setLocale('en');
@@ -107,6 +112,10 @@ class ExportStaticSite extends Command
         File::put($distPath . '/404.html', $htmlEn);
         File::put($distPath . '/.nojekyll', ''); // For GitHub Pages
 
+        // 7. Generate sitemap.xml (with hreflang alternates for EN / ID)
+        $this->info('🗺️  Generating sitemap.xml...');
+        File::put($distPath . '/sitemap.xml', $this->buildSitemap());
+
         $this->newLine();
         $this->info('✅ Export completed successfully!');
         $this->line("📁 Output directory: <comment>{$distPath}</comment>");
@@ -133,6 +142,47 @@ class ExportStaticSite extends Command
         $this->line('     No PHP, Laravel, or MySQL server is required on the host!');
 
         return Command::SUCCESS;
+    }
+
+    /**
+     * Public production URL used in sitemap.xml. Keep in sync with
+     * resources/views/components/layout.blade.php and public/robots.txt.
+     */
+    protected const SITE_URL = 'https://artenu.id';
+
+    /**
+     * Build sitemap.xml for every exported page in both locales.
+     */
+    protected function buildSitemap(): string
+    {
+        // page path => [changefreq, priority]
+        $pages = [
+            '' => ['monthly', '1.0'],
+            'careers/' => ['monthly', '0.7'],
+        ];
+        $lastmod = now()->toDateString();
+
+        $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+        $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">' . "\n";
+
+        foreach ($pages as $path => [$changefreq, $priority]) {
+            $enUrl = self::SITE_URL . '/' . $path;
+            $idUrl = self::SITE_URL . '/id/' . $path;
+
+            foreach ([$enUrl, $idUrl] as $loc) {
+                $xml .= "  <url>\n";
+                $xml .= "    <loc>{$loc}</loc>\n";
+                $xml .= "    <xhtml:link rel=\"alternate\" hreflang=\"en\" href=\"{$enUrl}\"/>\n";
+                $xml .= "    <xhtml:link rel=\"alternate\" hreflang=\"id\" href=\"{$idUrl}\"/>\n";
+                $xml .= "    <xhtml:link rel=\"alternate\" hreflang=\"x-default\" href=\"{$enUrl}\"/>\n";
+                $xml .= "    <lastmod>{$lastmod}</lastmod>\n";
+                $xml .= "    <changefreq>{$changefreq}</changefreq>\n";
+                $xml .= "    <priority>{$priority}</priority>\n";
+                $xml .= "  </url>\n";
+            }
+        }
+
+        return $xml . "</urlset>\n";
     }
 
     /**

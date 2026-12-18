@@ -2,7 +2,7 @@
     $pageTitle = __('messages.careers.page_title');
     $pageDesc = __('messages.careers.page_desc');
 @endphp
-<x-layout :title="$pageTitle" :description="$pageDesc">
+<x-layout :title="$pageTitle" :description="$pageDesc" page="careers">
     <!-- CAREERS HERO SECTION -->
     <section
         class="border-brand-border/40 bg-brand-dark relative flex min-h-[calc(100vh-5rem)] flex-col justify-center overflow-hidden border-b text-start">
