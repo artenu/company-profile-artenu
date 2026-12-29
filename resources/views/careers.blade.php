@@ -41,6 +41,47 @@
         </div>
     </section>
 
+    <!-- JOB OPENINGS FROM ASS (filled and shown by resources/js/pages/careers/openings.js) -->
+    <section id="careers-openings" aria-labelledby="careers-openings-title"
+        data-permanent="{{ __('messages.careers.openings.permanent') }}"
+        data-contract="{{ __('messages.careers.openings.contract') }}"
+        data-closes="{{ __('messages.careers.openings.closes') }}"
+        data-subject="{{ __('messages.careers.openings.subject') }}"
+        class="hidden border-b border-slate-200/80 bg-white py-16 sm:py-20">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <h2 id="careers-openings-title" class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+                {{ __('messages.careers.openings.title') }}
+            </h2>
+            <div data-openings class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2"></div>
+        </div>
+        <template>
+            <article class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm">
+                <p data-field="company" class="text-brand-primary text-sm font-bold"></p>
+                <h3 data-field="title" class="mt-1 text-xl font-bold text-slate-900"></h3>
+                <p data-field="meta" class="mt-2 text-sm text-slate-600"></p>
+                <p data-field="closes" class="mt-1 text-sm text-slate-600"></p>
+                <p data-field="description" class="mt-4 whitespace-pre-line text-sm leading-relaxed text-slate-600"></p>
+                <div data-field="requirements-block" class="mt-4">
+                    <h4 class="text-sm font-bold text-slate-900">{{ __('messages.careers.openings.requirements') }}</h4>
+                    <ul data-field="requirements" class="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-600"></ul>
+                </div>
+                <p class="mt-6 text-sm text-slate-600">
+                    {{ __('messages.careers.openings.send_to') }}
+                    <span data-field="email" class="break-all font-bold text-slate-900"></span>
+                </p>
+                <div class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-3">
+                    <a data-field="apply-gmail" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center justify-center rounded-xl bg-[#00296B] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#051026]">
+                        {{ __('messages.careers.openings.apply_gmail') }}
+                    </a>
+                    <a data-field="apply" class="text-sm font-bold text-[#00296B] underline underline-offset-4">
+                        {{ __('messages.careers.openings.apply') }}
+                    </a>
+                </div>
+            </article>
+        </template>
+    </section>
+
     <!-- OPEN APPLICATION & GENERAL INTEREST SELECTOR -->
     @php
         $careersEmail = __('messages.careers.email');
