@@ -18,7 +18,9 @@ export async function initOpenings() {
         if (!items.length) return;
 
         const template = section.querySelector("template");
-        section.querySelector("[data-openings]").replaceChildren(...items.map((item) => renderOpening(template, section.dataset, item)));
+        section
+            .querySelector("[data-openings]")
+            .replaceChildren(...items.map((item) => renderOpening(template, section.dataset, item)));
         section.classList.remove("hidden");
     } catch (error) {
         console.error(error);
@@ -32,12 +34,15 @@ function renderOpening(template, text, item) {
 
     field("company").textContent = item.company;
     field("title").textContent = item.title;
-    field("meta").textContent = `${item.location} · ${item.employment_type === "permanent" ? text.permanent : text.contract}`;
+    field("meta").textContent =
+        `${item.location} · ${item.employment_type === "permanent" ? text.permanent : text.contract}`;
     field("description").textContent = item.description;
 
     if (item.closes_on) {
         const locale = document.documentElement.lang.startsWith("id") ? "id-ID" : "en-GB";
-        const date = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(new Date(item.closes_on));
+        const date = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(
+            new Date(item.closes_on)
+        );
         field("closes").textContent = `${text.closes} ${date}`;
     } else {
         field("closes").remove();
@@ -49,7 +54,7 @@ function renderOpening(template, text, item) {
                 const li = document.createElement("li");
                 li.textContent = requirement;
                 return li;
-            }),
+            })
         );
     } else {
         field("requirements-block").remove();
