@@ -38,8 +38,12 @@ jobs:
           echo "SESSION_DRIVER=array" >> .env
           echo "CACHE_STORE=array" >> .env
 
+      # VITE_CAREERS_API_URL (repository variable): where the ASS API runs (job openings).
+      # Empty = no openings are shown.
       - name: Build assets
         run: npm run build
+        env:
+          VITE_CAREERS_API_URL: ${{ vars.VITE_CAREERS_API_URL }}
 
       - name: Export static site
         run: php artisan site:export
