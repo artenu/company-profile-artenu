@@ -279,6 +279,9 @@ return [
         ],
         'openings' => [
             'title' => 'Current openings',
+            'view_details' => 'View details',
+            'hide_details' => 'Hide details',
+            'about' => 'About the role',
             'requirements' => 'Requirements',
             'closes' => 'Applications close',
             'send_to' => 'Send your CV to',
