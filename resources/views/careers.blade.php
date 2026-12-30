@@ -52,33 +52,58 @@
             <h2 id="careers-openings-title" class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
                 {{ __('messages.careers.openings.title') }}
             </h2>
-            <div data-openings class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2"></div>
+            <div data-openings class="mt-8 space-y-4"></div>
         </div>
         <template>
-            <article class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm">
-                <p data-field="company" class="text-brand-primary text-sm font-bold"></p>
-                <h3 data-field="title" class="mt-1 text-xl font-bold text-slate-900"></h3>
-                <p data-field="meta" class="mt-2 text-sm text-slate-600"></p>
-                <p data-field="closes" class="mt-1 text-sm text-slate-600"></p>
-                <p data-field="description" class="mt-4 whitespace-pre-line text-sm leading-relaxed text-slate-600"></p>
-                <div data-field="requirements-block" class="mt-4">
-                    <h4 class="text-sm font-bold text-slate-900">{{ __('messages.careers.openings.requirements') }}</h4>
-                    <ul data-field="requirements" class="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-600"></ul>
+            <details
+                class="group rounded-2xl border border-slate-200/90 bg-white shadow-sm transition-colors open:border-slate-300 hover:border-slate-300">
+                <summary
+                    class="flex cursor-pointer list-none flex-col gap-4 rounded-2xl p-6 sm:flex-row sm:items-center sm:justify-between md:px-8 [&::-webkit-details-marker]:hidden">
+                    <div>
+                        <p data-field="company" class="text-brand-primary text-sm font-bold"></p>
+                        <h3 data-field="title" class="mt-1 text-xl font-bold text-slate-900"></h3>
+                        <p data-field="meta" class="mt-2 text-sm text-slate-600"></p>
+                    </div>
+                    <span class="flex shrink-0 items-center gap-2 text-sm font-bold text-[#00296B]">
+                        <span class="group-open:hidden">{{ __('messages.careers.openings.view_details') }}</span>
+                        <span class="hidden group-open:inline">{{ __('messages.careers.openings.hide_details') }}</span>
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="h-5 w-5 transition-transform group-open:rotate-180 motion-reduce:transition-none">
+                            <path d="m6 9 6 6 6-6" />
+                        </svg>
+                    </span>
+                </summary>
+                <div class="mx-6 border-t border-slate-200 py-6 md:mx-8 md:py-8">
+                    <div class="grid gap-8 text-sm leading-relaxed text-slate-600 lg:grid-cols-2 lg:gap-12">
+                        <div>
+                            <h4 class="text-base font-bold text-slate-900">{{ __('messages.careers.openings.about') }}
+                            </h4>
+                            <div data-field="description" class="mt-4 space-y-3"></div>
+                        </div>
+                        <div data-field="requirements-block">
+                            <h4 class="text-base font-bold text-slate-900">
+                                {{ __('messages.careers.openings.requirements') }}</h4>
+                            <div data-field="requirements" class="mt-4"></div>
+                        </div>
+                    </div>
+                    <div class="mt-8 border-t border-slate-200 pt-6">
+                        <p class="text-sm text-slate-600">
+                            {{ __('messages.careers.openings.send_to') }}
+                            <span data-field="email" class="break-all font-bold text-slate-900"></span>
+                        </p>
+                        <div class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-3">
+                            <a data-field="apply-gmail" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center justify-center rounded-xl bg-[#00296B] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#051026]">
+                                {{ __('messages.careers.openings.apply_gmail') }}
+                            </a>
+                            <a data-field="apply" class="text-sm font-bold text-[#00296B] underline underline-offset-4">
+                                {{ __('messages.careers.openings.apply') }}
+                            </a>
+                        </div>
+                    </div>
                 </div>
-                <p class="mt-6 text-sm text-slate-600">
-                    {{ __('messages.careers.openings.send_to') }}
-                    <span data-field="email" class="break-all font-bold text-slate-900"></span>
-                </p>
-                <div class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-3">
-                    <a data-field="apply-gmail" target="_blank" rel="noopener noreferrer"
-                        class="inline-flex items-center justify-center rounded-xl bg-[#00296B] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#051026]">
-                        {{ __('messages.careers.openings.apply_gmail') }}
-                    </a>
-                    <a data-field="apply" class="text-sm font-bold text-[#00296B] underline underline-offset-4">
-                        {{ __('messages.careers.openings.apply') }}
-                    </a>
-                </div>
-            </article>
+            </details>
         </template>
     </section>
 
@@ -192,8 +217,8 @@
                                 <button id="careers-copy-email" type="button"
                                     data-copied-text="{{ __('messages.careers.copied_btn') }}"
                                     class="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/10 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:bg-white/20 active:scale-95">
-                                    <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                                        stroke-width="2">
+                                    <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24"
+                                        stroke="currentColor" stroke-width="2">
                                         <path stroke-linecap="round" stroke-linejoin="round"
                                             d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                                     </svg>

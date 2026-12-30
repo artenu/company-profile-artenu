@@ -276,6 +276,9 @@ return [
         ],
         'openings' => [
             'title' => 'Lowongan yang sedang dibuka',
+            'view_details' => 'Lihat detail',
+            'hide_details' => 'Tutup detail',
+            'about' => 'Tentang posisi ini',
             'requirements' => 'Persyaratan',
             'closes' => 'Lamaran ditutup',
             'send_to' => 'Kirim CV ke',

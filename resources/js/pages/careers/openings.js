@@ -5,6 +5,8 @@
  * can't be reached; the general application below it always works.
  */
 
+import { renderDescription, renderList } from "./job-text";
+
 const API_URL = import.meta.env.VITE_CAREERS_API_URL?.trim().replace(/\/+$/, "");
 
 export async function initOpenings() {
@@ -34,28 +36,20 @@ function renderOpening(template, text, item) {
 
     field("company").textContent = item.company;
     field("title").textContent = item.title;
-    field("meta").textContent =
-        `${item.location} · ${item.employment_type === "permanent" ? text.permanent : text.contract}`;
-    field("description").textContent = item.description;
 
+    const meta = [item.location, item.employment_type === "permanent" ? text.permanent : text.contract];
     if (item.closes_on) {
         const locale = document.documentElement.lang.startsWith("id") ? "id-ID" : "en-GB";
         const date = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(
             new Date(item.closes_on)
         );
-        field("closes").textContent = `${text.closes} ${date}`;
-    } else {
-        field("closes").remove();
+        meta.push(`${text.closes} ${date}`);
     }
+    field("meta").textContent = meta.join(" · ");
 
+    field("description").replaceChildren(...renderDescription(item.description));
     if (item.requirements.length) {
-        field("requirements").replaceChildren(
-            ...item.requirements.map((requirement) => {
-                const li = document.createElement("li");
-                li.textContent = requirement;
-                return li;
-            })
-        );
+        field("requirements").replaceChildren(renderList(item.requirements));
     } else {
         field("requirements-block").remove();
     }
